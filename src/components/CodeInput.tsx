@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Upload } from "lucide-react";
@@ -14,12 +14,6 @@ const CodeInput = ({ onSubmitCode, isLoading }: CodeInputProps) => {
   const [code, setCode] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleSubmit = () => {
-    if (code.trim()) {
-      onSubmitCode(code);
-    }
-  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -69,10 +63,11 @@ const CodeInput = ({ onSubmitCode, isLoading }: CodeInputProps) => {
       className="w-full space-y-4"
     >
       <motion.div
-        className={`relative border-2 border-dashed rounded-lg backdrop-blur-sm ${isDragging ? 'border-primary' : 'border-border/50'
-          } transition-colors overflow-hidden`}
+        className={`relative border-2 border-dashed rounded-lg backdrop-blur-sm ${
+          isDragging ? "border-primary" : "border-border/50"
+        } transition-colors overflow-hidden`}
         animate={{
-          borderColor: isDragging ? 'hsl(var(--primary))' : 'hsl(var(--border))',
+          borderColor: isDragging ? "hsl(var(--primary))" : "hsl(var(--border))",
         }}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -113,8 +108,8 @@ const CodeInput = ({ onSubmitCode, isLoading }: CodeInputProps) => {
             onChange={handleFileUpload}
             accept=".js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.rb,.go,.php,.html,.css"
           />
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             className="w-full gap-2 bg-secondary/50 backdrop-blur-sm"
             onClick={triggerFileUpload}
             type="button"
@@ -128,11 +123,7 @@ const CodeInput = ({ onSubmitCode, isLoading }: CodeInputProps) => {
           className="flex-1 bg-[#8872df] hover:bg-[#6e58c6] text-md rounded-full py-3 font-semibold text-black transition-colors"
           disabled={!code.trim() || isLoading}
         >
-          {
-            isLoading ?
-              <Pixelate>Analyzing</Pixelate>
-              : <Pixelate>Analyze Code</Pixelate>
-          }
+          {isLoading ? <Pixelate>Analyzing</Pixelate> : <Pixelate>Analyze Code</Pixelate>}
         </Button>
       </motion.div>
     </motion.div>
