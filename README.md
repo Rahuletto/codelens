@@ -72,6 +72,17 @@ This project is built with:
    bun dev
    ```
 
+## Code Quality
+
+Linting and formatting are handled by oxlint and oxfmt:
+
+```bash
+bun run lint          # check for lint errors
+bun run lint:fix      # fix auto-fixable lint errors
+bun run format        # format files with oxfmt
+bun run format:check  # check formatting without writing files
+```
+
 ## Usage Guide
 
 1. **Upload Code**: Paste your code or upload a file
