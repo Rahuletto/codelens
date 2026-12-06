@@ -100,6 +100,7 @@
     "js-yaml": "4.3.2",
     "rollup": "4.59.0",
     "source-map-js": "1.2.2",
-    "ws": "8.21.0"
+    "ws": "8.21.0",
+    "postcss-selector-parser": "6.1.5"
   }
 }
