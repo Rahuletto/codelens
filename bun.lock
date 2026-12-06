@@ -85,6 +85,7 @@
   "overrides": {
     "@remix-run/router": "1.23.3",
     "brace-expansion": "2.1.7",
+    "jsondiffpatch": "0.7.6",
   },
   "packages": {
     "@ai-sdk/gateway": ["@ai-sdk/gateway@2.0.187", "", { "dependencies": { "@ai-sdk/provider": "2.0.5", "@ai-sdk/provider-utils": "3.0.48", "@vercel/oidc": "3.1.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-ADqn8HgxR81hImddxmd+6U3tx3SexwNzpW3Qo2+jOXPzDfyuYtReV44CFX55qAt5K6Ss75TwS17wQ4YuOF5yfQ=="],
