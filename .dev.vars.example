@@ -1,3 +1,3 @@
 # Names only. No real values are stored in this repository.
 # Build-time (VITE_ prefix is inlined into the client bundle by Vite):
-VITE_GOOGLE_API_KEY=not-configured
+VITE_AI_MARBAN_API_KEY=not-configured
