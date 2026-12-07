@@ -31,8 +31,7 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
-- Gemini
-- AI SDK
+- AI SDK (OpenAI-compatible provider, ai.marban.lol)
 
 ## Getting Started
 
@@ -60,7 +59,7 @@ This project is built with:
 3. Set up environment variables
     `.env`
    ```bash
-   VITE_GOOGLE_API_KEY=""
+   VITE_AI_MARBAN_API_KEY=""
    ```
 
 4. Start the development server

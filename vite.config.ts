@@ -8,6 +8,24 @@ export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
+    // Dev parity with the Worker same-origin proxy (worker.ts):
+    // /api/ai/v1/* -> https://ai.marban.lol/v1/*
+    proxy: {
+      "/api/ai": {
+        target: "https://ai.marban.lol",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/ai/, ""),
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      "/api/ai": {
+        target: "https://ai.marban.lol",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/ai/, ""),
+      },
+    },
   },
   plugins: [react(), vercel()].filter(Boolean),
   define: {
