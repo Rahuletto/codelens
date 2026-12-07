@@ -4,5 +4,5 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "ignorePatterns": ["dist", "build", ".next", "node_modules"]
+  "ignorePatterns": ["dist", "build", ".next", ".vercel", "node_modules"]
 }

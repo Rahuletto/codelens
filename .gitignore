@@ -25,3 +25,8 @@ dist-ssr
 
 .env
 .env.*
+
+# Cloudflare Workers (additive migration)
+.wrangler/
+.dev.vars
+.vercel/

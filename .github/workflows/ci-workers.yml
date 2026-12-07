@@ -1,0 +1,40 @@
+name: CI - Cloudflare Workers (PR gate)
+
+# Additive PR-level gate. Existing Vercel/NPM scripts and workflows are untouched.
+# No Cloudflare credentials or secrets are required for these checks.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-workers:
+    runs-on: ubuntu-latest
+    env:
+      CI: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build static SPA
+        run: bun run build:workers
+
+      - name: Wrangler dry-run (offline, no credentials)
+        run: ./node_modules/.bin/wrangler deploy --dry-run --outdir /tmp/codelens-ci-dryrun
