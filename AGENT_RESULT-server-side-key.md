@@ -43,5 +43,8 @@ No values, no deploy, no `wrangler secret put` executed.
 `{"jsFiles":1,"filesWithViteName":0,"filesWithMissingKeyMessage":0,"filesWithLiteralBearerToken":0,"filesWithLiteralApiKeyValue":0}`, `BUNDLE_CLEAN=true`. No value was read or printed.
 
 ## PR URL / blocker
+- Commit: `d4f06ea` on `fix/server-side-ai-key`, pushed to `origin`.
+- PR: https://github.com/Rahuletto/codelens/pull/51 (base `main`).
 - No deploy performed; no secret set by this agent; no other Worker touched.
-- PR: (pending)
+- `bun run format:check` is failing at baseline HEAD too (74 files); not introduced by this patch and not a CI gate. Everything else passes.
+- Handoff: operator to build + deploy; this patch does not deploy.
