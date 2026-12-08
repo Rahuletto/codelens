@@ -56,11 +56,23 @@ This project is built with:
    bun install
    ```
 
-3. Set up environment variables
-    `.env`
+3. Set up the AI provider secret (server-side only)
+
+   The AI key is **never** a `VITE_` variable and is never part of the browser
+   bundle. The Worker reads it as a secret and adds the upstream
+   `Authorization` header; the browser calls only the same-origin
+   `/api/ai/v1/*` proxy without a key.
+
+   Production (enter the value at the prompt; do not commit it):
    ```bash
-   VITE_AI_MARBAN_API_KEY=""
+   wrangler secret put AI_MARBAN_API_KEY --name codelens
    ```
+
+   Local `wrangler dev`: copy `.dev.vars.example` to `.dev.vars` and fill in
+   `AI_MARBAN_API_KEY` there (`.dev.vars` is gitignored).
+
+   Local `npm run dev` / `npm run preview`: put `AI_MARBAN_API_KEY` in `.env`
+   (no `VITE_` prefix). The Vite dev/preview proxy injects it server-side only.
 
 4. Start the development server
    ```bash

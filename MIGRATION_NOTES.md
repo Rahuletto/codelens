@@ -52,3 +52,38 @@ All Vercel/Vite files (`vercel.json`, `vite.config.ts` with `vite-plugin-vercel`
 - `@ai-sdk/google` dependency removed (grep verified only the two utils used it); `@ai-sdk/react` left untouched (unused before and after this change).
 - Note: non-Worker deployments (e.g. the legacy Vercel runtime) would need an equivalent `/api/ai` proxy; the Workers deployment above is the supported path. Historical sections above describing the previous provider remain unchanged.
 - Verification (2026-12-07): `lint`, `typecheck`, legacy `build`, and `build:workers` all exit 0 (key supplied at build time only via env); bundle grep clean (no `generativelanguage`/`googleapis` hosts, no old key env refs); `wrangler deploy --dry-run` exit 0. Deployed Worker `codelens` version `416e00ff-3067-4e65-93d2-501a8e1bdc2d`: `GET /` and `GET /review` 200, proxy `OPTIONS` 204 with CORS headers, SDK-shaped `json_schema` POST through the proxy 200 with valid issues JSON. Headless Chromium renders `/` and `/review` with no page console errors. Note: the proxy strips the client `user-agent` before calling upstream (arbitrary client UAs trip upstream bot filtering, Cloudflare error 1010 observed with `Python-urllib`).
+
+## Server-side AI key (2026-12-08, branch `fix/server-side-ai-key`)
+
+Supersedes the build-time `VITE_AI_MARBAN_API_KEY` approach described above
+(the historical sections are retained unchanged).
+
+- Root cause: Vite inlines any `VITE_*` env var into the client bundle, so the
+  AI Marban key was publicly readable in `dist/assets/index-*.js`. Both utils
+  added `Authorization: Bearer <inlined key>` on same-origin
+  `/api/ai/v1/chat/completions`, and `worker.ts` forwarded that client header
+  to `https://ai.marban.lol/v1` without reading any secret.
+- `worker.ts`: `Env` gains `AI_MARBAN_API_KEY` (Worker secret). On proxied
+  `/api/ai/v1/*` requests it deletes any client-supplied `authorization`
+  header and sets `Authorization: Bearer <env.AI_MARBAN_API_KEY>` before the
+  upstream `fetch`. Missing secret returns `503` JSON instead of forwarding an
+  unauthenticated request. CORS preflight now allows `content-type` only.
+- `src/utils/analyzeCode.ts` and `src/utils/vulnerabilityScanner.ts`: removed
+  `import.meta.env.VITE_AI_MARBAN_API_KEY`, the "set VITE_..." console error,
+  and the provider `apiKey` option. The installed provider
+  (`@ai-sdk/openai-compatible@1.0.65`) adds `Authorization` only when `apiKey`
+  is truthy, so the browser now sends no bearer; the same-origin baseURL is
+  unchanged.
+- `vite.config.ts`: dev/preview parity without bundling the key — the Node-side
+  dev config loads a non-`VITE_` `AI_MARBAN_API_KEY` via `loadEnv(..., "")` and
+  the local proxy injects the header server-side (or removes any client
+  header when unset).
+- `.dev.vars.example`: renamed to `AI_MARBAN_API_KEY=not-configured` (name and
+  placeholder only, no real value). `README.md`: documents the server-side
+  secret and the production command
+  `wrangler secret put AI_MARBAN_API_KEY --name codelens`.
+- Operator action: the `AI_MARBAN_API_KEY` secret is now set on Worker
+  `codelens` (name confirmed via `wrangler secret list --name codelens`; value
+  never read here). Deployment is performed by the operator after merge. Other
+  Workers (`sloth`, `cvbuildr`) keep their own existing secrets and were not
+  touched. No secret value appears in this repo.
