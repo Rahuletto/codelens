@@ -1,3 +1,6 @@
 # Names only. No real values are stored in this repository.
-# Build-time (VITE_ prefix is inlined into the client bundle by Vite):
-VITE_AI_MARBAN_API_KEY=not-configured
+# Server-side secret for Worker `codelens` (and `wrangler dev`). The name has no
+# VITE_ prefix: Vite never inlines it into the browser bundle. The Worker reads
+# env.AI_MARBAN_API_KEY and injects the Authorization header upstream.
+# Production: wrangler secret put AI_MARBAN_API_KEY --name codelens
+AI_MARBAN_API_KEY=not-configured
